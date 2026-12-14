@@ -174,7 +174,7 @@ textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid v
 <div id="modal"></div>
 
 <script>
-const CURS = ["TWD","JPY","USD","EUR","KRW","HKD","CNY","MOP","THB","SGD","MYR","VND","PHP","IDR","GBP","CHF","AUD","NZD","CAD"];
+const CURS = ["TWD","JPY","USD","EUR","CZK","KRW","HKD","CNY","MOP","THB","SGD","MYR","VND","PHP","IDR","GBP","CHF","AUD","NZD","CAD"];
 const NODEC = new Set(["TWD","JPY","KRW","VND"]);
 const POLL_MS = 15000;
 
@@ -307,7 +307,7 @@ function renderStatus(){
 /* ---------- exchange rates ---------- */
 // Reference rates from the free fawazahmed0 currency API. Returns {date, rates:{CUR: how many base units 1 CUR is worth}}.
 async function fx(base){
-  const k = "fenfen.fx." + base, cached = LS.get(k, null);
+  const k = "fenfen.fx2." + base, cached = LS.get(k, null);
   if (cached && Date.now() - cached.at < 6*3600e3) return cached;
   const b = base.toLowerCase();
   for (const u of [`https://latest.currency-api.pages.dev/v1/currencies/${b}.json`,
